@@ -1,64 +1,27 @@
-# Access-Control Vulnerability Classification Pipeline
+# 代码文件介绍
 
-This folder contains a seven-stage machine-learning pipeline for classifying the `Access Control` vulnerability label in smart-contract data. Run the scripts in numerical order because later stages depend on files or decisions produced by earlier stages.
-
-## Project layout
-
-```text
-main/
-├── code/
-   ├── 1_split_dataset.py
-   ├── 2_remove_multicollinearity.py
-   ├── 3_feature_selection_and_sampling.py
-   ├── 4_compare_model_performance.py
-   ├── 5_bayesian_hyperparameter_tuning.py
-   ├── 6_evaluate_final_model.py
-   └── 7_shap_analysis.py
-
-```
-
-## Pipeline stages
-
-1. `1_split_dataset.py` merges features and labels, selects numeric features, and creates stratified training and test sets.
-2. `2_remove_multicollinearity.py` removes zero-variance, near-constant, and highly correlated features.
-3. `3_feature_selection_and_sampling.py` compares RFE, mutual information, and variance-based feature rankings with several sampling methods.
-4. `4_compare_model_performance.py` compares the stacking ensemble with a range of individual classifiers.
-5. `5_bayesian_hyperparameter_tuning.py` uses Optuna to tune the stacking ensemble for F1 score.
-6. `6_evaluate_final_model.py` trains the selected model with the stored best parameters and evaluates it on the held-out test set.
-7. `7_shap_analysis.py` calculates SHAP values and saves summary, dependence, interaction, and waterfall plots.
-
-## Requirements
-
-- Python 3.9 or newer
-- pandas
-- numpy
-- scikit-learn
-- imbalanced-learn
-- xgboost
-- lightgbm
-- optuna
-- shap
-- matplotlib
-
-Install the dependencies in your Python environment:
-
-```bash
-python -m pip install pandas numpy scikit-learn imbalanced-learn xgboost lightgbm optuna shap matplotlib
-```
-
-## Usage
-
-Run all commands from the `code` directory so the relative paths to `../data` resolve correctly:
-
-```bash
-cd code
-python 1_split_dataset.py
-python 2_remove_multicollinearity.py
-python 3_feature_selection_and_sampling.py
-python 4_compare_model_performance.py
-python 5_bayesian_hyperparameter_tuning.py
-python 6_evaluate_final_model.py
-python 7_shap_analysis.py
-```
-
-
+- `code/01_preprocess.py`：分层划分训练集与测试集，并完成训练侧缺失值处理及测试集变换。
+- `code/02_feature_selection.py`：剔除零方差、单一值占比过高及高度相关的冗余特征。
+- `code/complete_experiments.py`：提供共享数据加载、交叉验证划分、鲁棒标准化及重采样工具。
+- `code/model_constructors.py`：构造组件模型和对照模型，并提供分类性能指标计算。
+- `code/spade_model.py`：实现Stacking训练、LDA元学习、概率预测及联合超参数搜索。
+- `code/run_spade.py`：组织主模型拟合、默认模型比较、超参数优化和特征组消融实验。
+- `code/tune_baselines.py`：分别优化XGBoost、Random Forest和Extra Trees三个基线模型。
+- `code/selection_sampling_grid.py`：比较不同特征选择方法、特征数量与采样方法的组合。
+- `code/sampling_evaluator.py`：为特征选择和采样组合比较提供固定评估器及预测函数。
+- `code/repeated_runs.py`：使用最终44项特征，对四个模型进行多种子重复五折评估。
+- `code/export_table_e3.py`：汇总重复评估的F1均值、标准差、置信区间及配对检验结果。
+- `code/calibration.py`：绘制概率校准曲线并计算Brier分数。
+- `code/learning_curves.py`：计算或绘制六个模型随训练样本规模变化的学习曲线。
+- `code/combined_figures.py`：提供预处理、特征选择、模型比较和SHAP分析组合图的绘图函数。
+- `code/render_figures.py`：组织预处理、特征选择与采样、模型性能比较组合图的生成。
+- `code/manuscript_feature_names.py`：统一绘图时使用的特征显示名称。
+- `code/shap_explanations.py`：计算普通SHAP贡献、特征重要性，并绘制个体样本瀑布图。
+- `code/feature_extraction/access_features.py`：提取源码中的访问控制相关度量和源码结构特征。
+- `code/feature_extraction/source_syntax.py`：提取源码语法结构、函数和行级度量。
+- `code/feature_extraction/feature_core.py`：提供源码解析、ABI统计、字节码反汇编及操作码统计工具。
+- `code/feature_extraction/behavior_features.py`：聚合部署后七天窗口内的交易、内部调用、事件日志及执行轨迹信息。
+- `code/feature_extraction/feature_vector.py`：统一调用源码、ABI、字节码和链上记录特征提取函数，并合并特征。
+- `code/shap_interactions/prepare_model.py`：准备用于解释分析的已拟合模型、背景样本及测试集输入。
+- `code/shap_interactions/compute_shap_interactions.py`：采用KernelSHAP-IQ计算测试样本的两两SHAP交互值。
+- `code/shap_interactions/plot_shap_interactions.py`：筛选交互特征对，并绘制SHAP摘要与交互组合图。

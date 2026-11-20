@@ -1,0 +1,483 @@
+﻿特征名,序号,特征类别,含义
+Lines,1,源码-通用语法,源码总行数（含空行与注释）
+NonEmptyLines,2,源码-通用语法,非空行数
+nSLOC,3,源码-通用语法,逻辑源码行数（去掉空行与纯注释）
+Comment_Lines,4,源码-通用语法,注释行数
+SyntaxComplexity,5,源码-通用语法,语法复杂度（按解析出的语法节点统计）
+ContractsWithBodySyntax,6,源码-通用语法,含函数体语法结构的合约数
+Contracts,7,源码-通用语法,合约声明数（含 abstract）
+Libraries,8,源码-通用语法,library 声明数
+Interfaces,9,源码-通用语法,interface 声明数
+AbstractDeclared,10,源码-通用语法,abstract contract 声明数
+Public_Func,11,源码-通用语法,public 可见性函数数
+Payable_Func,12,源码-通用语法,payable 函数数
+External_Func,13,源码-通用语法,external 函数数
+Internal_Func,14,源码-通用语法,internal 函数数
+Private_Func,15,源码-通用语法,private 函数数
+Pure_Func,16,源码-通用语法,pure 函数数
+View_Func,17,源码-通用语法,view 函数数
+StateVars_Total,18,源码-通用语法,状态变量总数
+Public_StateVars,19,源码-通用语法,public 状态变量数
+Experimental,20,源码-通用语法,pragma experimental 出现次数
+FundsSyntax,21,源码-通用语法,资金相关语法（转账/收款）出现次数
+Assembly,22,源码-通用语法,assembly 块数
+SelfDestructSyntax,23,源码-通用语法,selfdestruct/suicide 出现次数
+TransferOrSendSyntax,24,源码-通用语法,transfer/send 调用次数
+LowLevelCallSyntax,25,源码-通用语法,低层 call/callcode 调用次数
+DelegateCallSyntax,26,源码-通用语法,delegatecall 出现次数
+Create2Syntax,27,源码-通用语法,create2 出现次数
+HashFuncSyntax,28,源码-通用语法,keccak256/sha256 等哈希函数调用次数
+ECRecoverSyntax,29,源码-通用语法,ecrecover 调用次数
+TryCatch,30,源码-通用语法,try/catch 语句数
+Unchecked,31,源码-通用语法,unchecked 块数
+ac_contract_count,32,源码-访问控制专属,所选源码包中解析出的合约、抽象合约、库与接口声明数
+ac_function_body_count,33,源码-访问控制专属,函数、fallback 与 receive 的函数体数量（不含构造函数）
+ac_entry_body_count,34,源码-访问控制专属,public/external 命名函数、fallback 与 receive 的函数体数量；仅当 pragma <0.5 时省略可见性才视为 public
+ac_unknown_visibility_body_count,35,源码-访问控制专属,省略可见性且无法依据旧版 pragma 判定的函数体数量
+ac_modifier_definition_count,36,源码-访问控制专属,带函数体的修饰器定义数量
+ac_auth_modifier_definition_count,37,源码-访问控制专属,函数体中含有调用者条件或惯例授权检查调用标记的修饰器数量
+ac_require_call_count,38,源码-访问控制专属,函数体与修饰器体中的 require(...) 表达式数量
+ac_assert_call_count,39,源码-访问控制专属,函数体与修饰器体中的 assert(...) 表达式数量
+ac_sender_condition_count,40,源码-访问控制专属,含 msg.sender 或 _msgSender() 且带比较运算的 require/assert/if 条件数量
+ac_origin_condition_count,41,源码-访问控制专属,含 tx.origin 且带比较运算的 require/assert/if 条件数量
+ac_has_role_call_count,42,源码-访问控制专属,函数体与修饰器体中的 hasRole(...) 调用次数
+ac_check_role_call_count,43,源码-访问控制专属,_checkRole(...) 调用次数
+ac_check_owner_call_count,44,源码-访问控制专属,_checkOwner(...) 调用次数
+ac_sender_reference_count,45,源码-访问控制专属,函数体中 msg.sender 与 _msgSender() 的引用次数
+ac_origin_reference_count,46,源码-访问控制专属,函数体中 tx.origin 的引用次数
+ac_entry_direct_guard_marker_count,47,源码-访问控制专属,含调用者条件、hasRole、_checkRole 或 _checkOwner 语法标记的入口函数体数量
+ac_entry_named_auth_modifier_count,48,源码-访问控制专属,带有与既定惯例授权命名相匹配的修饰器调用的入口函数体数量
+ac_entry_resolved_auth_modifier_count,49,源码-访问控制专属,使用了可唯一解析（本地或继承）且函数体含守卫标记的修饰器的入口函数体数量
+ac_entry_unresolved_modifier_count,50,源码-访问控制专属,当前源码包中至少有一个修饰器调用无法解析或存在歧义的入口函数体数量
+ac_entry_guard_marker_count,51,源码-访问控制专属,含直接守卫标记、可解析守卫修饰器或惯例授权修饰器名称的入口函数体数量
+ac_entry_without_guard_marker_count,52,源码-访问控制专属,不含任何既定语法标记的入口函数体数量（不代表缺少授权）
+ac_entry_guard_marker_ratio,53,源码-访问控制专属,含守卫标记的入口函数体占全部入口函数体的比例；无入口函数时为空
+ac_initializer_modifier_count,54,源码-访问控制专属,带有 initializer、reinitializer 或 onlyInitializing 修饰器调用的函数体数量
+ac_initialized_condition_count,55,源码-访问控制专属,含名称中带 initialized 的标识符的 require/assert/if 条件数量
+ac_delegatecall_body_count,56,源码-访问控制专属,含 delegatecall 调用语法（含内联汇编写法）的函数体数量
+ac_selfdestruct_body_count,57,源码-访问控制专属,含 selfdestruct(...) 或 suicide(...) 的函数体数量
+ac_value_call_body_count,58,源码-访问控制专属,含 transfer/send 或低层调用带 value 选项语法的函数体数量
+ac_sensitive_sink_entry_count,59,源码-访问控制专属,含有上述 delegatecall、selfdestruct 或带值调用标记的入口函数体数量
+ac_sensitive_sink_entry_without_guard_marker_count,60,源码-访问控制专属,属于敏感汇聚点但不含既定守卫标记的入口函数体数量（不判断可达性或可利用性）
+ac_ecrecover_call_count,61,源码-访问控制专属,函数体中 ecrecover(...) 调用次数
+ac_signature_recover_call_count,62,源码-访问控制专属,ECDSA.recover/tryRecover 与 SignatureChecker.isValidSignatureNow 调用次数
+ac_typed_data_call_count,63,源码-访问控制专属,_hashTypedDataV4(...) 与 hashTypedData(...) 调用次数
+ac_signature_body_count,64,源码-访问控制专属,含签名恢复/验签语法的函数体数量
+ac_signature_nonce_reference_body_count,65,源码-访问控制专属,含签名的函数体中同时引用 nonce/used-message 类标识符的数量（共存不等于存在重放保护）
+ac_signature_deadline_reference_body_count,66,源码-访问控制专属,含签名的函数体中同时引用 deadline/expiry/expiration 类标识符的数量
+ac_owner_identifier_count,67,源码-访问控制专属,函数体中名称含 owner 的标识符引用次数
+ac_admin_identifier_count,68,源码-访问控制专属,函数体中名称含 admin 的标识符引用次数
+ac_role_identifier_count,69,源码-访问控制专属,函数体中名称含 role 的标识符引用次数
+ac_ownership_inheritance_count,70,源码-访问控制专属,声明中匹配 Ownable、OwnableUpgradeable 或 Ownable2Step 变体的基合约数量
+ac_role_inheritance_count,71,源码-访问控制专属,声明中匹配 AccessControl 变体的基合约数量
+ac_initializable_inheritance_count,72,源码-访问控制专属,声明中匹配 Initializable 的基合约数量
+ac_upgrade_inheritance_count,73,源码-访问控制专属,声明中匹配 UUPSUpgradeable 或代理相关变体的基合约数量
+ac_ownership_name_body_count,74,源码-访问控制专属,函数名匹配既定 ownership 命名模式的函数体数量
+ac_ownership_name_entry_count,75,源码-访问控制专属,函数名匹配 ownership 命名模式的入口函数体数量
+ac_ownership_name_entry_without_guard_marker_count,76,源码-访问控制专属,匹配 ownership 命名模式但不含既定守卫标记的入口函数体数量
+ac_role_name_body_count,77,源码-访问控制专属,函数名匹配既定 role 命名模式的函数体数量
+ac_role_name_entry_count,78,源码-访问控制专属,函数名匹配 role 命名模式的入口函数体数量
+ac_role_name_entry_without_guard_marker_count,79,源码-访问控制专属,匹配 role 命名模式但不含既定守卫标记的入口函数体数量
+ac_upgrade_name_body_count,80,源码-访问控制专属,函数名匹配既定 upgrade 命名模式的函数体数量
+ac_upgrade_name_entry_count,81,源码-访问控制专属,函数名匹配 upgrade 命名模式的入口函数体数量
+ac_upgrade_name_entry_without_guard_marker_count,82,源码-访问控制专属,匹配 upgrade 命名模式但不含既定守卫标记的入口函数体数量
+ac_initializer_name_body_count,83,源码-访问控制专属,函数名匹配既定 initializer 命名模式的函数体数量
+ac_initializer_name_entry_count,84,源码-访问控制专属,函数名匹配 initializer 命名模式的入口函数体数量
+ac_initializer_name_entry_without_guard_marker_count,85,源码-访问控制专属,匹配 initializer 命名模式但不含既定守卫标记的入口函数体数量
+ac_asset_name_body_count,86,源码-访问控制专属,函数名匹配既定 asset 命名模式的函数体数量
+ac_asset_name_entry_count,87,源码-访问控制专属,函数名匹配 asset 命名模式的入口函数体数量
+ac_asset_name_entry_without_guard_marker_count,88,源码-访问控制专属,匹配 asset 命名模式但不含既定守卫标记的入口函数体数量
+abi_NoOfFunctions,89,ABI,ABI 中函数数量
+abi_NoOfInputs,90,ABI,所有函数输入参数总数
+abi_NoOfOutputs,91,ABI,所有函数输出参数总数
+abi_NoOfConstantFunctions,92,ABI,ABI 中 view/pure（constant）函数数
+abi_NoPayableFunctions,93,ABI,ABI 中 payable 函数数
+abi_NoOfUniqueInputTypes,94,ABI,输入参数类型的去重数量
+abi_NoOfUniqueOutputTypes,95,ABI,输出参数类型的去重数量
+abi_NoOfEvent,96,ABI,ABI 中事件数量
+abi_FallbackExists,97,ABI,是否存在 fallback 函数（0/1）
+abi_ConstructorExists,98,ABI,是否存在构造函数（0/1）
+abi_ReceiveExists,99,ABI,是否存在 receive 函数（0/1）
+abi_avg_FunctionNameLength,100,ABI,函数名平均长度
+abi_max_InputsOutputs,101,ABI,单个函数输入+输出参数的最大值
+abi_avg_InputsOutputs,102,ABI,单个函数输入+输出参数的平均值
+abi_avg_ConstantPerFunction,103,ABI,平均每个函数的 constant 标记数
+abi_avg_PayablePerFunction,104,ABI,平均每个函数的 payable 标记数
+rt_snapshot_bytecodeLen,105,运行时字节码,字节码字节数
+rt_snapshot_opcodeTextLength,106,运行时字节码,反汇编文本长度（操作码名称拼接后的字符数）
+rt_snapshot_noOfOpcodes,107,运行时字节码,指令总数
+rt_snapshot_noOfUniqueOpcodes,108,运行时字节码,不同操作码种类数
+rt_snapshot_uniqueOpcodesRatio,109,运行时字节码,不同操作码种类数 / 指令总数
+rt_snapshot_Arith_count,110,运行时字节码-类别计数,算术类操作码总数（ADD/MUL/SUB/DIV…）
+rt_snapshot_Bitwise_count,111,运行时字节码-类别计数,位运算类操作码总数（AND/OR/XOR/SHL…）
+rt_snapshot_Block_count,112,运行时字节码-类别计数,区块信息类操作码总数（TIMESTAMP/NUMBER/BASEFEE…）
+rt_snapshot_Compare_count,113,运行时字节码-类别计数,比较类操作码总数（LT/GT/EQ/ISZERO…）
+rt_snapshot_Dup_count,114,运行时字节码-类别计数,DUP 系列操作码总数
+rt_snapshot_Env_count,115,运行时字节码-类别计数,环境类操作码总数（CALLER/CALLVALUE/CALLDATALOAD…）
+rt_snapshot_Keccak_count,116,运行时字节码-类别计数,KECCAK256 操作码总数
+rt_snapshot_Log_count,117,运行时字节码-类别计数,LOG0–LOG4 操作码总数
+rt_snapshot_Push_count,118,运行时字节码-类别计数,PUSH 系列操作码总数
+rt_snapshot_Stack_count,119,运行时字节码-类别计数,栈操作类操作码总数（POP/MLOAD/MSTORE/SLOAD…）
+rt_snapshot_Stop_count,120,运行时字节码-类别计数,STOP 操作码次数
+rt_snapshot_Swap_count,121,运行时字节码-类别计数,SWAP 系列操作码总数
+rt_snapshot_Sys_count,122,运行时字节码-类别计数,系统/调用类操作码总数（CALL/DELEGATECALL/RETURN…）
+rt_snapshot_Unknown_count,123,运行时字节码-类别计数,无法识别的操作码次数
+rt_snapshot_d_STOP,124,运行时字节码-操作码占比,操作码 STOP 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_ADD,125,运行时字节码-操作码占比,操作码 ADD 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_MUL,126,运行时字节码-操作码占比,操作码 MUL 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SUB,127,运行时字节码-操作码占比,操作码 SUB 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DIV,128,运行时字节码-操作码占比,操作码 DIV 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SDIV,129,运行时字节码-操作码占比,操作码 SDIV 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_MOD,130,运行时字节码-操作码占比,操作码 MOD 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SMOD,131,运行时字节码-操作码占比,操作码 SMOD 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_ADDMOD,132,运行时字节码-操作码占比,操作码 ADDMOD 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_MULMOD,133,运行时字节码-操作码占比,操作码 MULMOD 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_EXP,134,运行时字节码-操作码占比,操作码 EXP 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SIGNEXTEND,135,运行时字节码-操作码占比,操作码 SIGNEXTEND 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_LT,136,运行时字节码-操作码占比,操作码 LT 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_GT,137,运行时字节码-操作码占比,操作码 GT 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SLT,138,运行时字节码-操作码占比,操作码 SLT 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SGT,139,运行时字节码-操作码占比,操作码 SGT 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_EQ,140,运行时字节码-操作码占比,操作码 EQ 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_ISZERO,141,运行时字节码-操作码占比,操作码 ISZERO 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_AND,142,运行时字节码-操作码占比,操作码 AND 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_OR,143,运行时字节码-操作码占比,操作码 OR 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_XOR,144,运行时字节码-操作码占比,操作码 XOR 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_NOT,145,运行时字节码-操作码占比,操作码 NOT 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_BYTE,146,运行时字节码-操作码占比,操作码 BYTE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SHL,147,运行时字节码-操作码占比,操作码 SHL 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SHR,148,运行时字节码-操作码占比,操作码 SHR 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SAR,149,运行时字节码-操作码占比,操作码 SAR 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CLZ,150,运行时字节码-操作码占比,操作码 CLZ 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_KECCAK256,151,运行时字节码-操作码占比,操作码 KECCAK256 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_ADDRESS,152,运行时字节码-操作码占比,操作码 ADDRESS 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_BALANCE,153,运行时字节码-操作码占比,操作码 BALANCE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_ORIGIN,154,运行时字节码-操作码占比,操作码 ORIGIN 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CALLER,155,运行时字节码-操作码占比,操作码 CALLER 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CALLVALUE,156,运行时字节码-操作码占比,操作码 CALLVALUE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CALLDATALOAD,157,运行时字节码-操作码占比,操作码 CALLDATALOAD 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CALLDATASIZE,158,运行时字节码-操作码占比,操作码 CALLDATASIZE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CALLDATACOPY,159,运行时字节码-操作码占比,操作码 CALLDATACOPY 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CODESIZE,160,运行时字节码-操作码占比,操作码 CODESIZE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CODECOPY,161,运行时字节码-操作码占比,操作码 CODECOPY 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_GASPRICE,162,运行时字节码-操作码占比,操作码 GASPRICE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_EXTCODESIZE,163,运行时字节码-操作码占比,操作码 EXTCODESIZE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_EXTCODECOPY,164,运行时字节码-操作码占比,操作码 EXTCODECOPY 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_RETURNDATASIZE,165,运行时字节码-操作码占比,操作码 RETURNDATASIZE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_RETURNDATACOPY,166,运行时字节码-操作码占比,操作码 RETURNDATACOPY 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_EXTCODEHASH,167,运行时字节码-操作码占比,操作码 EXTCODEHASH 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_BLOCKHASH,168,运行时字节码-操作码占比,操作码 BLOCKHASH 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_COINBASE,169,运行时字节码-操作码占比,操作码 COINBASE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_TIMESTAMP,170,运行时字节码-操作码占比,操作码 TIMESTAMP 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_NUMBER,171,运行时字节码-操作码占比,操作码 NUMBER 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DIFFICULTY_PREVRANDAO,172,运行时字节码-操作码占比,操作码 DIFFICULTY_PREVRANDAO 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_GASLIMIT,173,运行时字节码-操作码占比,操作码 GASLIMIT 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CHAINID,174,运行时字节码-操作码占比,操作码 CHAINID 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SELFBALANCE,175,运行时字节码-操作码占比,操作码 SELFBALANCE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_BASEFEE,176,运行时字节码-操作码占比,操作码 BASEFEE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_BLOBHASH,177,运行时字节码-操作码占比,操作码 BLOBHASH 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_BLOBBASEFEE,178,运行时字节码-操作码占比,操作码 BLOBBASEFEE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_POP,179,运行时字节码-操作码占比,操作码 POP 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_MLOAD,180,运行时字节码-操作码占比,操作码 MLOAD 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_MSTORE,181,运行时字节码-操作码占比,操作码 MSTORE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_MSTORE8,182,运行时字节码-操作码占比,操作码 MSTORE8 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SLOAD,183,运行时字节码-操作码占比,操作码 SLOAD 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SSTORE,184,运行时字节码-操作码占比,操作码 SSTORE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_JUMP,185,运行时字节码-操作码占比,操作码 JUMP 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_JUMPI,186,运行时字节码-操作码占比,操作码 JUMPI 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PC,187,运行时字节码-操作码占比,操作码 PC 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_MSIZE,188,运行时字节码-操作码占比,操作码 MSIZE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_GAS,189,运行时字节码-操作码占比,操作码 GAS 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_JUMPDEST,190,运行时字节码-操作码占比,操作码 JUMPDEST 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_TLOAD,191,运行时字节码-操作码占比,操作码 TLOAD 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_TSTORE,192,运行时字节码-操作码占比,操作码 TSTORE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_MCOPY,193,运行时字节码-操作码占比,操作码 MCOPY 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH0,194,运行时字节码-操作码占比,操作码 PUSH0 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH1,195,运行时字节码-操作码占比,操作码 PUSH1 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH2,196,运行时字节码-操作码占比,操作码 PUSH2 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH3,197,运行时字节码-操作码占比,操作码 PUSH3 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH4,198,运行时字节码-操作码占比,操作码 PUSH4 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH5,199,运行时字节码-操作码占比,操作码 PUSH5 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH6,200,运行时字节码-操作码占比,操作码 PUSH6 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH7,201,运行时字节码-操作码占比,操作码 PUSH7 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH8,202,运行时字节码-操作码占比,操作码 PUSH8 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH9,203,运行时字节码-操作码占比,操作码 PUSH9 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH10,204,运行时字节码-操作码占比,操作码 PUSH10 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH11,205,运行时字节码-操作码占比,操作码 PUSH11 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH12,206,运行时字节码-操作码占比,操作码 PUSH12 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH13,207,运行时字节码-操作码占比,操作码 PUSH13 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH14,208,运行时字节码-操作码占比,操作码 PUSH14 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH15,209,运行时字节码-操作码占比,操作码 PUSH15 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH16,210,运行时字节码-操作码占比,操作码 PUSH16 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH17,211,运行时字节码-操作码占比,操作码 PUSH17 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH18,212,运行时字节码-操作码占比,操作码 PUSH18 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH19,213,运行时字节码-操作码占比,操作码 PUSH19 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH20,214,运行时字节码-操作码占比,操作码 PUSH20 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH21,215,运行时字节码-操作码占比,操作码 PUSH21 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH22,216,运行时字节码-操作码占比,操作码 PUSH22 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH23,217,运行时字节码-操作码占比,操作码 PUSH23 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH24,218,运行时字节码-操作码占比,操作码 PUSH24 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH25,219,运行时字节码-操作码占比,操作码 PUSH25 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH26,220,运行时字节码-操作码占比,操作码 PUSH26 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH27,221,运行时字节码-操作码占比,操作码 PUSH27 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH28,222,运行时字节码-操作码占比,操作码 PUSH28 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH29,223,运行时字节码-操作码占比,操作码 PUSH29 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH30,224,运行时字节码-操作码占比,操作码 PUSH30 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH31,225,运行时字节码-操作码占比,操作码 PUSH31 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_PUSH32,226,运行时字节码-操作码占比,操作码 PUSH32 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP1,227,运行时字节码-操作码占比,操作码 DUP1 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP2,228,运行时字节码-操作码占比,操作码 DUP2 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP3,229,运行时字节码-操作码占比,操作码 DUP3 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP4,230,运行时字节码-操作码占比,操作码 DUP4 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP5,231,运行时字节码-操作码占比,操作码 DUP5 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP6,232,运行时字节码-操作码占比,操作码 DUP6 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP7,233,运行时字节码-操作码占比,操作码 DUP7 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP8,234,运行时字节码-操作码占比,操作码 DUP8 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP9,235,运行时字节码-操作码占比,操作码 DUP9 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP10,236,运行时字节码-操作码占比,操作码 DUP10 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP11,237,运行时字节码-操作码占比,操作码 DUP11 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP12,238,运行时字节码-操作码占比,操作码 DUP12 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP13,239,运行时字节码-操作码占比,操作码 DUP13 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP14,240,运行时字节码-操作码占比,操作码 DUP14 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP15,241,运行时字节码-操作码占比,操作码 DUP15 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DUP16,242,运行时字节码-操作码占比,操作码 DUP16 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP1,243,运行时字节码-操作码占比,操作码 SWAP1 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP2,244,运行时字节码-操作码占比,操作码 SWAP2 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP3,245,运行时字节码-操作码占比,操作码 SWAP3 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP4,246,运行时字节码-操作码占比,操作码 SWAP4 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP5,247,运行时字节码-操作码占比,操作码 SWAP5 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP6,248,运行时字节码-操作码占比,操作码 SWAP6 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP7,249,运行时字节码-操作码占比,操作码 SWAP7 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP8,250,运行时字节码-操作码占比,操作码 SWAP8 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP9,251,运行时字节码-操作码占比,操作码 SWAP9 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP10,252,运行时字节码-操作码占比,操作码 SWAP10 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP11,253,运行时字节码-操作码占比,操作码 SWAP11 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP12,254,运行时字节码-操作码占比,操作码 SWAP12 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP13,255,运行时字节码-操作码占比,操作码 SWAP13 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP14,256,运行时字节码-操作码占比,操作码 SWAP14 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP15,257,运行时字节码-操作码占比,操作码 SWAP15 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SWAP16,258,运行时字节码-操作码占比,操作码 SWAP16 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_LOG0,259,运行时字节码-操作码占比,操作码 LOG0 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_LOG1,260,运行时字节码-操作码占比,操作码 LOG1 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_LOG2,261,运行时字节码-操作码占比,操作码 LOG2 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_LOG3,262,运行时字节码-操作码占比,操作码 LOG3 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_LOG4,263,运行时字节码-操作码占比,操作码 LOG4 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CREATE,264,运行时字节码-操作码占比,操作码 CREATE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CALL,265,运行时字节码-操作码占比,操作码 CALL 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CALLCODE,266,运行时字节码-操作码占比,操作码 CALLCODE 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_RETURN,267,运行时字节码-操作码占比,操作码 RETURN 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_DELEGATECALL,268,运行时字节码-操作码占比,操作码 DELEGATECALL 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_CREATE2,269,运行时字节码-操作码占比,操作码 CREATE2 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_STATICCALL,270,运行时字节码-操作码占比,操作码 STATICCALL 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_REVERT,271,运行时字节码-操作码占比,操作码 REVERT 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_INVALID,272,运行时字节码-操作码占比,操作码 INVALID 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_SELFDESTRUCT,273,运行时字节码-操作码占比,操作码 SELFDESTRUCT 在运行时字节码中的出现占比（次数/指令总数）
+rt_snapshot_d_UNKNOWN,274,运行时字节码-操作码占比,操作码 UNKNOWN 在运行时字节码中的出现占比（次数/指令总数）
+normal_in_count,275,部署后行为（7 天窗口）,观察窗口内入站普通交易数（to = 目标地址）
+normal_out_count,276,部署后行为（7 天窗口）,出站普通交易数（from = 目标地址）
+normal_in_status_known,277,部署后行为（7 天窗口）,入站交易中状态已知的数量
+normal_in_failed_count,278,部署后行为（7 天窗口）,入站交易中失败的数量
+normal_in_failure_rate,279,部署后行为（7 天窗口）,入站交易失败率
+normal_in_distinct_callers,280,部署后行为（7 天窗口）,入站交易的不同调用者数
+normal_in_top_caller_share,281,部署后行为（7 天窗口）,最活跃调用者占入站交易的比例
+normal_in_distinct_selectors,282,部署后行为（7 天窗口）,入站交易的不同方法选择器数
+normal_in_active_days,283,部署后行为（7 天窗口）,有入站交易的活跃天数
+normal_in_gas_used_mean,284,部署后行为（7 天窗口）,入站交易平均 gas 消耗
+indexed_internal_in_count,285,部署后行为（7 天窗口）,入站内部交易数
+indexed_internal_out_count,286,部署后行为（7 天窗口）,出站内部交易数
+indexed_internal_in_distinct_senders,287,部署后行为（7 天窗口）,入站内部交易的不同发送者数
+indexed_internal_in_distinct_transactions,288,部署后行为（7 天窗口）,入站内部交易所属的不同父交易数
+indexed_internal_in_status_known,289,部署后行为（7 天窗口）,入站内部交易中状态已知的数量
+indexed_internal_in_error_count,290,部署后行为（7 天窗口）,入站内部交易中报错的数量
+emitted_log_count,291,部署后行为（7 天窗口）,目标地址发出的日志数
+emitted_distinct_event_signatures,292,部署后行为（7 天窗口）,不同首个 topic（事件签名）数量
+emitted_distinct_log_transactions,293,部署后行为（7 天窗口）,产生日志的不同交易数
+trace_in_calls,294,部署后行为（7 天窗口）,执行轨迹中入站 call 次数
+trace_out_calls,295,部署后行为（7 天窗口）,执行轨迹中出站 call 次数
+trace_in_distinct_callers,296,部署后行为（7 天窗口）,执行轨迹中入站调用者数
+trace_in_distinct_transactions,297,部署后行为（7 天窗口）,执行轨迹中入站调用所属父交易数
+trace_in_error_count,298,部署后行为（7 天窗口）,执行轨迹中入站调用报错数
+trace_in_delegatecall_count,299,部署后行为（7 天窗口）,执行轨迹中 delegatecall 次数
+post_transactionIndex,300,创建交易 POST,创建交易在区块内位置
+post_nonce,301,创建交易 POST,部署者账户 nonce
+post_gas,302,创建交易 POST,创建交易的 gas limit
+post_gasPrice,303,创建交易 POST,创建交易的 gas price（wei）
+post_gasUsed,304,创建交易 POST,创建交易实际消耗 gas
+post_cumulativeGasUsed,305,创建交易 POST,区块内累计 gas 消耗
+post_txreceipt_status,306,创建交易 POST,创建交易执行状态（1 成功 / 0 失败）
+post_valueETH,307,创建交易 POST,创建交易金额（ETH 计价）
+post_opcodeTextLength,308,创建交易 POST,反汇编文本长度（操作码名称拼接后的字符数）
+post_noOfOpcodes,309,创建交易 POST,指令总数
+post_noOfUniqueOpcodes,310,创建交易 POST,不同操作码种类数
+post_uniqueOpcodesRatio,311,创建交易 POST,不同操作码种类数 / 指令总数
+post_Arith_count,312,创建交易 POST-类别计数,算术类操作码总数（ADD/MUL/SUB/DIV…）
+post_Bitwise_count,313,创建交易 POST-类别计数,位运算类操作码总数（AND/OR/XOR/SHL…）
+post_Block_count,314,创建交易 POST-类别计数,区块信息类操作码总数（TIMESTAMP/NUMBER/BASEFEE…）
+post_Compare_count,315,创建交易 POST-类别计数,比较类操作码总数（LT/GT/EQ/ISZERO…）
+post_Dup_count,316,创建交易 POST-类别计数,DUP 系列操作码总数
+post_Env_count,317,创建交易 POST-类别计数,环境类操作码总数（CALLER/CALLVALUE/CALLDATALOAD…）
+post_Keccak_count,318,创建交易 POST-类别计数,KECCAK256 操作码总数
+post_Log_count,319,创建交易 POST-类别计数,LOG0–LOG4 操作码总数
+post_Push_count,320,创建交易 POST-类别计数,PUSH 系列操作码总数
+post_Stack_count,321,创建交易 POST-类别计数,栈操作类操作码总数（POP/MLOAD/MSTORE/SLOAD…）
+post_Stop_count,322,创建交易 POST-类别计数,STOP 操作码次数
+post_Swap_count,323,创建交易 POST-类别计数,SWAP 系列操作码总数
+post_Sys_count,324,创建交易 POST-类别计数,系统/调用类操作码总数（CALL/DELEGATECALL/RETURN…）
+post_Unknown_count,325,创建交易 POST-类别计数,无法识别的操作码次数
+post_d_STOP,326,创建交易 POST-操作码占比,创建交易 input 中操作码 STOP 的出现占比
+post_d_ADD,327,创建交易 POST-操作码占比,创建交易 input 中操作码 ADD 的出现占比
+post_d_MUL,328,创建交易 POST-操作码占比,创建交易 input 中操作码 MUL 的出现占比
+post_d_SUB,329,创建交易 POST-操作码占比,创建交易 input 中操作码 SUB 的出现占比
+post_d_DIV,330,创建交易 POST-操作码占比,创建交易 input 中操作码 DIV 的出现占比
+post_d_SDIV,331,创建交易 POST-操作码占比,创建交易 input 中操作码 SDIV 的出现占比
+post_d_MOD,332,创建交易 POST-操作码占比,创建交易 input 中操作码 MOD 的出现占比
+post_d_SMOD,333,创建交易 POST-操作码占比,创建交易 input 中操作码 SMOD 的出现占比
+post_d_ADDMOD,334,创建交易 POST-操作码占比,创建交易 input 中操作码 ADDMOD 的出现占比
+post_d_MULMOD,335,创建交易 POST-操作码占比,创建交易 input 中操作码 MULMOD 的出现占比
+post_d_EXP,336,创建交易 POST-操作码占比,创建交易 input 中操作码 EXP 的出现占比
+post_d_SIGNEXTEND,337,创建交易 POST-操作码占比,创建交易 input 中操作码 SIGNEXTEND 的出现占比
+post_d_LT,338,创建交易 POST-操作码占比,创建交易 input 中操作码 LT 的出现占比
+post_d_GT,339,创建交易 POST-操作码占比,创建交易 input 中操作码 GT 的出现占比
+post_d_SLT,340,创建交易 POST-操作码占比,创建交易 input 中操作码 SLT 的出现占比
+post_d_SGT,341,创建交易 POST-操作码占比,创建交易 input 中操作码 SGT 的出现占比
+post_d_EQ,342,创建交易 POST-操作码占比,创建交易 input 中操作码 EQ 的出现占比
+post_d_ISZERO,343,创建交易 POST-操作码占比,创建交易 input 中操作码 ISZERO 的出现占比
+post_d_AND,344,创建交易 POST-操作码占比,创建交易 input 中操作码 AND 的出现占比
+post_d_OR,345,创建交易 POST-操作码占比,创建交易 input 中操作码 OR 的出现占比
+post_d_XOR,346,创建交易 POST-操作码占比,创建交易 input 中操作码 XOR 的出现占比
+post_d_NOT,347,创建交易 POST-操作码占比,创建交易 input 中操作码 NOT 的出现占比
+post_d_BYTE,348,创建交易 POST-操作码占比,创建交易 input 中操作码 BYTE 的出现占比
+post_d_SHL,349,创建交易 POST-操作码占比,创建交易 input 中操作码 SHL 的出现占比
+post_d_SHR,350,创建交易 POST-操作码占比,创建交易 input 中操作码 SHR 的出现占比
+post_d_SAR,351,创建交易 POST-操作码占比,创建交易 input 中操作码 SAR 的出现占比
+post_d_CLZ,352,创建交易 POST-操作码占比,创建交易 input 中操作码 CLZ 的出现占比
+post_d_KECCAK256,353,创建交易 POST-操作码占比,创建交易 input 中操作码 KECCAK256 的出现占比
+post_d_ADDRESS,354,创建交易 POST-操作码占比,创建交易 input 中操作码 ADDRESS 的出现占比
+post_d_BALANCE,355,创建交易 POST-操作码占比,创建交易 input 中操作码 BALANCE 的出现占比
+post_d_ORIGIN,356,创建交易 POST-操作码占比,创建交易 input 中操作码 ORIGIN 的出现占比
+post_d_CALLER,357,创建交易 POST-操作码占比,创建交易 input 中操作码 CALLER 的出现占比
+post_d_CALLVALUE,358,创建交易 POST-操作码占比,创建交易 input 中操作码 CALLVALUE 的出现占比
+post_d_CALLDATALOAD,359,创建交易 POST-操作码占比,创建交易 input 中操作码 CALLDATALOAD 的出现占比
+post_d_CALLDATASIZE,360,创建交易 POST-操作码占比,创建交易 input 中操作码 CALLDATASIZE 的出现占比
+post_d_CALLDATACOPY,361,创建交易 POST-操作码占比,创建交易 input 中操作码 CALLDATACOPY 的出现占比
+post_d_CODESIZE,362,创建交易 POST-操作码占比,创建交易 input 中操作码 CODESIZE 的出现占比
+post_d_CODECOPY,363,创建交易 POST-操作码占比,创建交易 input 中操作码 CODECOPY 的出现占比
+post_d_GASPRICE,364,创建交易 POST-操作码占比,创建交易 input 中操作码 GASPRICE 的出现占比
+post_d_EXTCODESIZE,365,创建交易 POST-操作码占比,创建交易 input 中操作码 EXTCODESIZE 的出现占比
+post_d_EXTCODECOPY,366,创建交易 POST-操作码占比,创建交易 input 中操作码 EXTCODECOPY 的出现占比
+post_d_RETURNDATASIZE,367,创建交易 POST-操作码占比,创建交易 input 中操作码 RETURNDATASIZE 的出现占比
+post_d_RETURNDATACOPY,368,创建交易 POST-操作码占比,创建交易 input 中操作码 RETURNDATACOPY 的出现占比
+post_d_EXTCODEHASH,369,创建交易 POST-操作码占比,创建交易 input 中操作码 EXTCODEHASH 的出现占比
+post_d_BLOCKHASH,370,创建交易 POST-操作码占比,创建交易 input 中操作码 BLOCKHASH 的出现占比
+post_d_COINBASE,371,创建交易 POST-操作码占比,创建交易 input 中操作码 COINBASE 的出现占比
+post_d_TIMESTAMP,372,创建交易 POST-操作码占比,创建交易 input 中操作码 TIMESTAMP 的出现占比
+post_d_NUMBER,373,创建交易 POST-操作码占比,创建交易 input 中操作码 NUMBER 的出现占比
+post_d_DIFFICULTY_PREVRANDAO,374,创建交易 POST-操作码占比,创建交易 input 中操作码 DIFFICULTY_PREVRANDAO 的出现占比
+post_d_GASLIMIT,375,创建交易 POST-操作码占比,创建交易 input 中操作码 GASLIMIT 的出现占比
+post_d_CHAINID,376,创建交易 POST-操作码占比,创建交易 input 中操作码 CHAINID 的出现占比
+post_d_SELFBALANCE,377,创建交易 POST-操作码占比,创建交易 input 中操作码 SELFBALANCE 的出现占比
+post_d_BASEFEE,378,创建交易 POST-操作码占比,创建交易 input 中操作码 BASEFEE 的出现占比
+post_d_BLOBHASH,379,创建交易 POST-操作码占比,创建交易 input 中操作码 BLOBHASH 的出现占比
+post_d_BLOBBASEFEE,380,创建交易 POST-操作码占比,创建交易 input 中操作码 BLOBBASEFEE 的出现占比
+post_d_POP,381,创建交易 POST-操作码占比,创建交易 input 中操作码 POP 的出现占比
+post_d_MLOAD,382,创建交易 POST-操作码占比,创建交易 input 中操作码 MLOAD 的出现占比
+post_d_MSTORE,383,创建交易 POST-操作码占比,创建交易 input 中操作码 MSTORE 的出现占比
+post_d_MSTORE8,384,创建交易 POST-操作码占比,创建交易 input 中操作码 MSTORE8 的出现占比
+post_d_SLOAD,385,创建交易 POST-操作码占比,创建交易 input 中操作码 SLOAD 的出现占比
+post_d_SSTORE,386,创建交易 POST-操作码占比,创建交易 input 中操作码 SSTORE 的出现占比
+post_d_JUMP,387,创建交易 POST-操作码占比,创建交易 input 中操作码 JUMP 的出现占比
+post_d_JUMPI,388,创建交易 POST-操作码占比,创建交易 input 中操作码 JUMPI 的出现占比
+post_d_PC,389,创建交易 POST-操作码占比,创建交易 input 中操作码 PC 的出现占比
+post_d_MSIZE,390,创建交易 POST-操作码占比,创建交易 input 中操作码 MSIZE 的出现占比
+post_d_GAS,391,创建交易 POST-操作码占比,创建交易 input 中操作码 GAS 的出现占比
+post_d_JUMPDEST,392,创建交易 POST-操作码占比,创建交易 input 中操作码 JUMPDEST 的出现占比
+post_d_TLOAD,393,创建交易 POST-操作码占比,创建交易 input 中操作码 TLOAD 的出现占比
+post_d_TSTORE,394,创建交易 POST-操作码占比,创建交易 input 中操作码 TSTORE 的出现占比
+post_d_MCOPY,395,创建交易 POST-操作码占比,创建交易 input 中操作码 MCOPY 的出现占比
+post_d_PUSH0,396,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH0 的出现占比
+post_d_PUSH1,397,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH1 的出现占比
+post_d_PUSH2,398,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH2 的出现占比
+post_d_PUSH3,399,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH3 的出现占比
+post_d_PUSH4,400,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH4 的出现占比
+post_d_PUSH5,401,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH5 的出现占比
+post_d_PUSH6,402,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH6 的出现占比
+post_d_PUSH7,403,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH7 的出现占比
+post_d_PUSH8,404,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH8 的出现占比
+post_d_PUSH9,405,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH9 的出现占比
+post_d_PUSH10,406,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH10 的出现占比
+post_d_PUSH11,407,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH11 的出现占比
+post_d_PUSH12,408,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH12 的出现占比
+post_d_PUSH13,409,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH13 的出现占比
+post_d_PUSH14,410,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH14 的出现占比
+post_d_PUSH15,411,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH15 的出现占比
+post_d_PUSH16,412,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH16 的出现占比
+post_d_PUSH17,413,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH17 的出现占比
+post_d_PUSH18,414,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH18 的出现占比
+post_d_PUSH19,415,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH19 的出现占比
+post_d_PUSH20,416,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH20 的出现占比
+post_d_PUSH21,417,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH21 的出现占比
+post_d_PUSH22,418,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH22 的出现占比
+post_d_PUSH23,419,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH23 的出现占比
+post_d_PUSH24,420,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH24 的出现占比
+post_d_PUSH25,421,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH25 的出现占比
+post_d_PUSH26,422,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH26 的出现占比
+post_d_PUSH27,423,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH27 的出现占比
+post_d_PUSH28,424,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH28 的出现占比
+post_d_PUSH29,425,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH29 的出现占比
+post_d_PUSH30,426,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH30 的出现占比
+post_d_PUSH31,427,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH31 的出现占比
+post_d_PUSH32,428,创建交易 POST-操作码占比,创建交易 input 中操作码 PUSH32 的出现占比
+post_d_DUP1,429,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP1 的出现占比
+post_d_DUP2,430,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP2 的出现占比
+post_d_DUP3,431,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP3 的出现占比
+post_d_DUP4,432,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP4 的出现占比
+post_d_DUP5,433,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP5 的出现占比
+post_d_DUP6,434,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP6 的出现占比
+post_d_DUP7,435,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP7 的出现占比
+post_d_DUP8,436,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP8 的出现占比
+post_d_DUP9,437,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP9 的出现占比
+post_d_DUP10,438,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP10 的出现占比
+post_d_DUP11,439,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP11 的出现占比
+post_d_DUP12,440,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP12 的出现占比
+post_d_DUP13,441,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP13 的出现占比
+post_d_DUP14,442,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP14 的出现占比
+post_d_DUP15,443,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP15 的出现占比
+post_d_DUP16,444,创建交易 POST-操作码占比,创建交易 input 中操作码 DUP16 的出现占比
+post_d_SWAP1,445,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP1 的出现占比
+post_d_SWAP2,446,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP2 的出现占比
+post_d_SWAP3,447,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP3 的出现占比
+post_d_SWAP4,448,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP4 的出现占比
+post_d_SWAP5,449,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP5 的出现占比
+post_d_SWAP6,450,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP6 的出现占比
+post_d_SWAP7,451,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP7 的出现占比
+post_d_SWAP8,452,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP8 的出现占比
+post_d_SWAP9,453,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP9 的出现占比
+post_d_SWAP10,454,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP10 的出现占比
+post_d_SWAP11,455,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP11 的出现占比
+post_d_SWAP12,456,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP12 的出现占比
+post_d_SWAP13,457,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP13 的出现占比
+post_d_SWAP14,458,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP14 的出现占比
+post_d_SWAP15,459,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP15 的出现占比
+post_d_SWAP16,460,创建交易 POST-操作码占比,创建交易 input 中操作码 SWAP16 的出现占比
+post_d_LOG0,461,创建交易 POST-操作码占比,创建交易 input 中操作码 LOG0 的出现占比
+post_d_LOG1,462,创建交易 POST-操作码占比,创建交易 input 中操作码 LOG1 的出现占比
+post_d_LOG2,463,创建交易 POST-操作码占比,创建交易 input 中操作码 LOG2 的出现占比
+post_d_LOG3,464,创建交易 POST-操作码占比,创建交易 input 中操作码 LOG3 的出现占比
+post_d_LOG4,465,创建交易 POST-操作码占比,创建交易 input 中操作码 LOG4 的出现占比
+post_d_CREATE,466,创建交易 POST-操作码占比,创建交易 input 中操作码 CREATE 的出现占比
+post_d_CALL,467,创建交易 POST-操作码占比,创建交易 input 中操作码 CALL 的出现占比
+post_d_CALLCODE,468,创建交易 POST-操作码占比,创建交易 input 中操作码 CALLCODE 的出现占比
+post_d_RETURN,469,创建交易 POST-操作码占比,创建交易 input 中操作码 RETURN 的出现占比
+post_d_DELEGATECALL,470,创建交易 POST-操作码占比,创建交易 input 中操作码 DELEGATECALL 的出现占比
+post_d_CREATE2,471,创建交易 POST-操作码占比,创建交易 input 中操作码 CREATE2 的出现占比
+post_d_STATICCALL,472,创建交易 POST-操作码占比,创建交易 input 中操作码 STATICCALL 的出现占比
+post_d_REVERT,473,创建交易 POST-操作码占比,创建交易 input 中操作码 REVERT 的出现占比
+post_d_INVALID,474,创建交易 POST-操作码占比,创建交易 input 中操作码 INVALID 的出现占比
+post_d_SELFDESTRUCT,475,创建交易 POST-操作码占比,创建交易 input 中操作码 SELFDESTRUCT 的出现占比
+post_d_UNKNOWN,476,创建交易 POST-操作码占比,创建交易 input 中操作码 UNKNOWN 的出现占比
+post_transactionInputBytes,477,创建交易 POST,创建交易 input 的字节数
+tx_receipt_gas_used,479,创建交易基础,创建交易消耗 gas
+tx_tx_gas_limit,480,创建交易基础,创建交易 gas limit
+tx_tx_gas_price,481,创建交易基础,创建交易 gas price
+tx_tx_status,482,创建交易基础,创建交易状态
+tx_tx_input_bytes,483,创建交易基础,创建交易 input 字节数

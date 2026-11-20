@@ -1,0 +1,81 @@
+{
+  "base_learners": [
+    "XGBoost",
+    "Random Forest",
+    "Extra Trees"
+  ],
+  "meta_learner": "LDA",
+  "feature_count": 44,
+  "sampler": "ROS",
+  "seed": 42,
+  "trial_count": 300,
+  "base_params": {
+    "XGBoost": {
+      "n_estimators": 250,
+      "learning_rate": 0.1,
+      "subsample": 0.7,
+      "colsample_bytree": 0.85,
+      "min_child_weight": 3
+    },
+    "Random Forest": {
+      "n_estimators": 250,
+      "max_depth": 22,
+      "max_features": "log2",
+      "min_samples_leaf": 2
+    },
+    "Extra Trees": {
+      "n_estimators": 200,
+      "max_depth": 16,
+      "max_features": 0.5
+    }
+  },
+  "meta_params": {
+    "solver": "svd"
+  },
+  "features": [
+    "post_d_SHL",
+    "ac_origin_reference_count",
+    "AbstractDeclared",
+    "External_Func",
+    "post_d_PUSH30",
+    "ac_asset_name_entry_without_guard_marker_count",
+    "ac_initializable_inheritance_count",
+    "post_d_PUSH11",
+    "post_d_BLOBHASH",
+    "rt_snapshot_d_SWAP11",
+    "post_d_SDIV",
+    "post_Log_count",
+    "rt_snapshot_d_PUSH5",
+    "rt_snapshot_d_PUSH21",
+    "rt_snapshot_d_MSIZE",
+    "ac_ownership_name_entry_without_guard_marker_count",
+    "Unchecked",
+    "rt_snapshot_d_DUP15",
+    "ac_sender_condition_count",
+    "rt_snapshot_d_SHR",
+    "post_d_DUP7",
+    "post_d_CALLVALUE",
+    "rt_snapshot_d_PUSH3",
+    "post_d_ISZERO",
+    "rt_snapshot_d_EXP",
+    "rt_snapshot_d_SWAP10",
+    "Interfaces",
+    "emitted_distinct_event_signatures",
+    "post_nonce",
+    "emitted_distinct_log_transactions",
+    "abi_NoOfUniqueOutputTypes",
+    "post_d_DUP3",
+    "post_d_CLZ",
+    "ac_modifier_definition_count",
+    "post_d_SWAP4",
+    "Pure_Func",
+    "rt_snapshot_d_DUP5",
+    "post_d_LOG0",
+    "Public_Func",
+    "post_d_DUP4",
+    "post_d_UNKNOWN",
+    "post_d_DIV",
+    "post_d_MOD",
+    "post_d_EQ"
+  ]
+}

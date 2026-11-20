@@ -1,0 +1,27 @@
+{
+  "XGBoost": {
+    "params": {
+      "n_estimators": 350,
+      "learning_rate": 0.1,
+      "subsample": 0.7,
+      "colsample_bytree": 0.85
+    },
+    "trial_count": 300
+  },
+  "Random Forest": {
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 22,
+      "max_features": "log2"
+    },
+    "trial_count": 300
+  },
+  "Extra Trees": {
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 22,
+      "max_features": 0.3
+    },
+    "trial_count": 300
+  }
+}
