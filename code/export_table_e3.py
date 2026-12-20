@@ -2,8 +2,8 @@ from pathlib import Path
 import argparse
 import json
 
-E3_MODELS = ("BestSPADE", "Random Forest", "Extra Trees")
 ALL_MODELS = ("BestSPADE", "XGBoost", "Random Forest", "Extra Trees")
+E3_MODELS = ALL_MODELS
 
 def export_table_e3(source, output_dir, *, models=E3_MODELS, prefix="table_E3"):
     import numpy as np
@@ -38,13 +38,25 @@ def export_table_e3(source, output_dir, *, models=E3_MODELS, prefix="table_E3"):
         formatted.append(dict(Model=name, F1=f"{mean:.4f} ± {std:.4f}",
             CI=f"[{lo:.4f}, {hi:.4f}]",
             F1_difference="—" if difference is None else f"{difference:+.4f}",
-            p="—" if p is None else ("<0.001" if p<.001 else f"{p:.3f}")))
+            p="—"))
+
+    tests = sorted(
+        (index for index, row in enumerate(rows) if row["p"] is not None),
+        key=lambda index: rows[index]["p"],
+    )
+    running = 0.0
+    rows[0]["adjusted_p"] = None
+    for rank, index in enumerate(tests):
+        running = min(1.0, max(running, (len(tests) - rank) * rows[index]["p"]))
+        rows[index]["adjusted_p"] = running
+        formatted[index]["p"] = "<0.001" if running < 0.001 else f"{running:.4f}"
+
     output_dir.mkdir(parents=True, exist_ok=True)
     numeric = pd.DataFrame(rows)
     display = pd.DataFrame(formatted)
     numeric.to_csv(output_dir/f"{prefix}_summary.csv", index=False, encoding="utf-8-sig")
     display.to_csv(output_dir/f"{prefix}_display.csv", index=False, encoding="utf-8-sig")
-    tex = [r"Model & F1 (mean $\pm$ standard deviation) & 95\% CI & F1 difference & p \\"]
+    tex = [r"Model & F1 (mean $\pm$ standard deviation) & 95\% CI & F1 difference & Adjusted p \\"]
     for row in formatted:
         cells = [row["Model"], row["F1"].replace("±",r"$\pm$"), row["CI"], row["F1_difference"], row["p"]]
         tex.append(" & ".join(x.replace("—","---") for x in cells)+r" \\")

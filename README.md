@@ -5,12 +5,15 @@
 - `code/complete_experiments.py`：提供共享数据加载、交叉验证划分、鲁棒标准化及重采样工具。
 - `code/model_constructors.py`：构造组件模型和对照模型，并提供分类性能指标计算。
 - `code/spade_model.py`：实现Stacking训练、LDA元学习、概率预测及联合超参数搜索。
-- `code/run_spade.py`：组织主模型拟合、默认模型比较、超参数优化和特征组消融实验。
+- `code/run_spade.py`：组织主模型拟合、默认模型比较、超参数优化及固定特征消融对照。
 - `code/tune_baselines.py`：分别优化XGBoost、Random Forest和Extra Trees三个基线模型。
 - `code/selection_sampling_grid.py`：比较不同特征选择方法、特征数量与采样方法的组合。
 - `code/sampling_evaluator.py`：为特征选择和采样组合比较提供固定评估器及预测函数。
 - `code/repeated_runs.py`：使用最终44项特征，对四个模型进行多种子重复五折评估。
-- `code/export_table_e3.py`：汇总重复评估的F1均值、标准差、置信区间及配对检验结果。
+- `code/export_table_e3.py`：汇总表E.3中四个模型的F1、置信区间和Holm校正后的配对检验结果。
+- `code/ablation_feature_groups.py`：分别对四组累加输入进行预处理和特征选择，生成表8。
+- `code/evaluate_public_data_availability.py`：评估相同缺失模式下的判别表现和完整样本重训表现，生成表G.2。
+- `code/evaluate_table6_common.py`：从六个模型已生成的逐样本预测中取交集，计算表6指标。输入六列预测概率，未产生预测的位置留空。
 - `code/calibration.py`：绘制概率校准曲线并计算Brier分数。
 - `code/learning_curves.py`：计算或绘制六个模型随训练样本规模变化的学习曲线。
 - `code/combined_figures.py`：提供预处理、特征选择、模型比较和SHAP分析组合图的绘图函数。
